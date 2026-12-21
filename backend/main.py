@@ -201,6 +201,8 @@ async def get_video_info(req: InfoRequest):
         "--dump-json",
         "--no-playlist",
         "--no-warnings",
+        "--extractor-args",
+        "youtube:player_client=android,web",
         req.url.strip(),
     ]
 
@@ -258,6 +260,8 @@ def _run_clip_pipeline(job_id: str, req: ClipRequest) -> None:
             "yt-dlp",
             "--no-playlist",
             "--no-warnings",
+            "--extractor-args",
+        "youtube:player_client=android,web",
             "-f",
             f"bestvideo[height<={max_src_h}][ext=mp4]+bestaudio[ext=m4a]/"
             f"bestvideo[height<={max_src_h}]+bestaudio/"
@@ -283,7 +287,7 @@ def _run_clip_pipeline(job_id: str, req: ClipRequest) -> None:
         source_path = source_files[0]
 
         title_proc = subprocess.run(
-            ["yt-dlp", "--get-title", "--no-playlist", "--no-warnings", req.url.strip()],
+            ["yt-dlp", "--get-title", "--no-playlist", "--no-warnings", "--extractor-args", "youtube:player_client=android,web", req.url.strip()],
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             text=True,
